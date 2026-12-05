@@ -1,0 +1,25 @@
+/* Gerado por tools/gerar-tokens.js a partir de design/tokens.json. Não edite à mão. */
+:root {
+  --cor-fundo: #07111F;
+  --cor-superficie: #101F33;
+  --cor-superficie-elevada: #172A43;
+  --cor-texto: #F4F7FB;
+  --cor-texto-2: #A8B8CC;
+  --cor-marca: #45D6D0;
+  --cor-marca-texto: #07111F;
+  --cor-destaque: #718CFF;
+  --cor-evidencia: #63D6A0;
+  --cor-atencao: #F5BF63;
+  --cor-risco: #FF7A85;
+  --cor-borda: #22395A;
+  --cor-claro-fundo: #F5F7FA;
+  --cor-claro-superficie: #FFFFFF;
+  --cor-claro-texto: #122033;
+  --raio-p: 10px;
+  --raio-m: 16px;
+  --raio-g: 24px;
+  --tempo-rapido: 160ms;
+  --tempo-medio: 220ms;
+  --fonte: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
+  --fonte-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}

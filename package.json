@@ -1,0 +1,16 @@
+{
+  "name": "trustcode",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Trust Code: mensagens, links e identidades analisados com motivos que você pode conferir.",
+  "scripts": {
+    "test": "node --test tests/motor.test.js tests/registro.test.js tests/site.test.js tests/transacao.test.js tests/servidor.test.js",
+    "registro": "node tools/gerar-registro.js",
+    "tokens": "node tools/gerar-tokens.js",
+    "docs": "node tools/gerar-doc-regras.js",
+    "start": "node tools/servidor.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

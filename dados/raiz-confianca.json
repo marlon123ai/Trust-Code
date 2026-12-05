@@ -1,0 +1,35 @@
+{
+  "formato": "trustcode-raiz-v1",
+  "aviso": "Raiz de confiança do LABORATÓRIO. Empresas fictícias. Acompanha o site e o app; nunca vem de uma mensagem.",
+  "emissores": [
+    {
+      "id": "aurora",
+      "nome": "Aurora Investimentos",
+      "apelidos": [
+        "Aurora Investimentos",
+        "Aurora Invest"
+      ],
+      "ficticio": true,
+      "chavePublica": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "FYb_fgWl6cf5ojS7lTcy2CzKgeBOqp-3AbawMoQF47o",
+        "y": "oeLzPINqdy9Yr_5Fdmi2L54DEbCKsg5nlkI8iPN30r4"
+      }
+    },
+    {
+      "id": "horizonte",
+      "nome": "Banco Horizonte",
+      "apelidos": [
+        "Banco Horizonte"
+      ],
+      "ficticio": true,
+      "chavePublica": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "nS_Uavh50gWdDeHU-JZdCBmI2ryj1wE3dDSP6cFNM3c",
+        "y": "2DAf0Rg3M4TPuQ1VnnrjEdv4ISz__-PodNTamj9BZlU"
+      }
+    }
+  ]
+}

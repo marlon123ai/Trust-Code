@@ -1,0 +1,1024 @@
+{
+  "formato": "trustcode-regras-v1",
+  "versao": "2026.12.05-2",
+  "nota": "Catálogo determinístico do site. Paridade com Android deve ser confirmada quando o código do app estiver disponível. Sem serviços de IA por consulta.",
+  "padroes": {
+    "urgencia": {
+      "negavel": false,
+      "expressoes": [
+        "\\burgente\\b",
+        "\\burgencia\\b",
+        "\\bimediatamente\\b",
+        "\\bso hoje\\b",
+        "\\bapenas hoje\\b",
+        "\\bultimas? (horas|chance|vagas)\\b",
+        "\\bexpira (hoje|em)\\b",
+        "\\bprazo final\\b",
+        "\\bsera (bloquead|cancelad|suspens)",
+        "\\bevite o bloqueio\\b",
+        "\\bate hoje\\b",
+        "\\bnao perca\\b"
+      ]
+    },
+    "credencial": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(informe|informar|envie|enviar|mande|mandar|digite|digitar|confirme|confirmar|passe|passar|repasse|compartilhe|forneca|fornecer|me passa|me manda|me envia)\\b.{0,40}\\b(senha|codigo|token|pin|cvv|chave de acesso)\\b",
+        "\\bqual (e )?(o|a) (seu |sua )?(senha|codigo|token)\\b",
+        "\\bcodigo (que|q) (chegou|recebeu|enviamos|foi enviado)\\b"
+      ]
+    },
+    "retornoGarantido": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(retorno|rendimento|lucro|ganho)s? garantid[oa]s?\\b",
+        "\\bsem (nenhum )?risco\\b",
+        "\\blucro certo\\b",
+        "\\b\\d{1,3}(,\\d+)? ?% (ao|por|no) (dia|semana|mes)\\b",
+        "\\bdobr(a|e|ar) (seu|o) (dinheiro|investimento|capital)\\b"
+      ]
+    },
+    "pagamentoAntecipado": {
+      "negavel": true,
+      "expressoes": [
+        "\\btaxa (de|para) (liberacao|desbloqueio|saque|resgate)\\b",
+        "\\b(pague|pagar|deposite|depositar|transfira|transferir|faca um pix)\\b.{0,40}\\b(para|pra) (liberar|receber|sacar|desbloquear|resgatar)\\b",
+        "\\bpara (liberar|receber|sacar|resgatar)\\b.{0,30}\\b(pague|deposite|transfira|faca um pix)\\b"
+      ]
+    },
+    "pedePagamento": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(pix|chave pix|transferencia|transfira|deposito|deposite|boleto|pague|pagar|pagamento|aporte|faca um pix)\\b"
+      ]
+    },
+    "atualizacaoCadastral": {
+      "negavel": true,
+      "expressoes": [
+        "\\batualiz(e|ar|acao) (o |seu |sua |do |de |os |seus )?(cadastro|dados)",
+        "\\brecadastr",
+        "\\bconfirme seus dados\\b",
+        "\\bdados desatualizados\\b"
+      ]
+    },
+    "cobranca": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(fatura|boleto|cobranca|pendencia|divida|em atraso|debito pendente)\\b"
+      ]
+    },
+    "taxaVeiculo": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(pague|pagar|deposite|transfira|envie)\\b[^.!?;]{0,35}\\b(taxa|sinal|deposito)\\b[^.!?;]{0,30}\\b(para|pra) (reservar|liberar|garantir)\\b[^.!?;]{0,20}\\b(carro|veiculo|moto|automovel)\\b"
+      ]
+    },
+    "codigoNegociacao": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(envie|mande|informe|repasse|compartilhe|passe)\\b[^.!?;]{0,20}\\b(codigo de (verificacao|confirmacao|seguranca)|codigo (do|por) sms|token)\\b[^.!?;]{0,60}\\b(anuncio|venda|compra|carro|veiculo|negociacao)\\b"
+      ]
+    },
+    "taxaEntrega": {
+      "negavel": true,
+      "expressoes": [
+        "\\b(pague|pagar|deposite|transfira)\\b[^.!?;]{0,35}\\b(taxa|valor|pix)\\b[^.!?;]{0,25}\\b(para|pra) (liberar|receber|entregar)\\b[^.!?;]{0,20}\\b(encomenda|pacote|entrega|pedido)\\b"
+      ]
+    }
+  },
+  "regras": [
+    {
+      "id": "TC-A01",
+      "titulo": "Comunicado com assinatura inválida",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "comunicado.assinaturaInvalida"
+        ]
+      },
+      "evidencia": "comunicado.assinaturaInvalida",
+      "descricao": "O código citado existe no registro, mas a assinatura não confere com a chave da empresa na raiz de confiança.",
+      "conclusao": "O registro {entidade} não foi assinado pela chave de {emissor}. Não serve como comprovação.",
+      "justificativa": "Uma assinatura inválida indica alteração depois da assinatura ou assinatura por outra chave.",
+      "limitacoes": "Não indica quem alterou o registro nem acusa a empresa citada.",
+      "acao": "Não siga as instruções desta mensagem. Consulte o comunicado no canal registrado da empresa.",
+      "testes": [
+        "lab-1-adulterado",
+        "lab-2-chave-externa"
+      ]
+    },
+    {
+      "id": "TC-A02",
+      "titulo": "Código verdadeiro em texto diferente",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "comunicado.conteudoDiferente"
+        ]
+      },
+      "evidencia": "comunicado.conteudoDiferente",
+      "descricao": "O código existe e foi assinado, mas o texto da mensagem não é o texto assinado.",
+      "conclusao": "O código {entidade} é de {emissor}, mas esta mensagem não é o comunicado assinado.",
+      "justificativa": "Um código legítimo copiado não pode autenticar outro texto.",
+      "limitacoes": "A comparação ignora apenas espaços e quebras de linha; qualquer outra mudança conta como diferença.",
+      "acao": "Não siga as instruções desta mensagem. Consulte o comunicado no canal registrado da empresa.",
+      "testes": [
+        "codigo-copiado"
+      ]
+    },
+    {
+      "id": "TC-A03",
+      "titulo": "Comunicado revogado",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "comunicado.revogado"
+        ]
+      },
+      "evidencia": "comunicado.revogado",
+      "descricao": "O comunicado foi cancelado pela própria empresa na lista de revogação assinada.",
+      "conclusao": "{emissor} revogou o comunicado {entidade}. Ele não vale mais como comprovação.",
+      "justificativa": "Comunicados revogados podem ser reaproveitados porque já foram verdadeiros.",
+      "limitacoes": "O motivo da revogação não é informado.",
+      "acao": "Procure a orientação atual no canal registrado da empresa antes de agir.",
+      "testes": [
+        "lab-3-revogado"
+      ]
+    },
+    {
+      "id": "TC-A04",
+      "titulo": "Comunicado fora da validade",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "comunicado.foraValidade"
+        ]
+      },
+      "evidencia": "comunicado.foraValidade",
+      "descricao": "A assinatura é válida, mas o comunicado está fora do período de uso.",
+      "conclusao": "O comunicado {entidade} só valia até {validoAte}.",
+      "justificativa": "Comunicados antigos podem ser reenviados para dar aparência de legitimidade.",
+      "limitacoes": "Não diz se a informação antiga ainda é verdadeira.",
+      "acao": "Procure a orientação atual no canal registrado da empresa antes de agir.",
+      "testes": [
+        "comunicado-expirado"
+      ]
+    },
+    {
+      "id": "TC-A05",
+      "titulo": "Endereço parecido com domínio registrado",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.dominioParecido"
+        ]
+      },
+      "evidencia": "link.dominioParecido",
+      "suprime": [
+        "TC-I07"
+      ],
+      "descricao": "O domínio do link difere em até 2 caracteres de um domínio registrado.",
+      "conclusao": "{entidade} difere de {oficial} ({emissor}) em {distancia} caractere(s).",
+      "justificativa": "Imitações de poucos caracteres são comuns em golpes de marca.",
+      "limitacoes": "Domínios legítimos parecidos existem; por isso a regra cita o domínio comparado.",
+      "acao": "Não abra o link. Acesse a empresa digitando o endereço que você já conhece.",
+      "testes": [
+        "dominio-parecido"
+      ]
+    },
+    {
+      "id": "TC-A06",
+      "titulo": "Nome da empresa usado em outro domínio",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.marcaEmOutroDominio"
+        ]
+      },
+      "evidencia": "link.marcaEmOutroDominio",
+      "suprime": [
+        "TC-I07"
+      ],
+      "descricao": "O endereço contém o nome de uma empresa do registro, mas não pertence ao domínio registrado dela.",
+      "conclusao": "{entidade} usa o nome \"{marca}\", mas não pertence a {oficial}.",
+      "justificativa": "Colocar o nome da marca em outro domínio é uma forma comum de imitação.",
+      "limitacoes": "Parceiros legítimos podem usar o nome da marca; sem registro, isso não pode ser confirmado.",
+      "acao": "Não abra o link. Acesse a empresa digitando o endereço que você já conhece.",
+      "testes": [
+        "marca-em-outro-dominio",
+        "lab-2-chave-externa"
+      ]
+    },
+    {
+      "id": "TC-A07",
+      "titulo": "Pedido de senha ou código com link fora do registro",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.credencial",
+          "link.foraDoRegistro"
+        ]
+      },
+      "evidencia": "texto.credencial",
+      "suprime": [
+        "TC-B06"
+      ],
+      "descricao": "A mensagem pede senha, código ou token e traz um link que não pertence a nenhum domínio registrado.",
+      "conclusao": "A mensagem solicita um dado de acesso e aponta para {dominioLink}, fora do registro.",
+      "justificativa": "Pedir credenciais junto com um endereço não verificado é o padrão mais comum de roubo de conta.",
+      "limitacoes": "Detecta pedidos escritos de forma direta; frases muito diferentes podem escapar.",
+      "acao": "Não informe senhas nem códigos. Se já informou, troque a senha e avise a empresa pelo canal registrado.",
+      "testes": [
+        "credencial-com-link"
+      ]
+    },
+    {
+      "id": "TC-A08",
+      "titulo": "Empresa citada sem vínculo e pedido de pagamento",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "marca.semVinculo",
+          "texto.pedePagamento"
+        ]
+      },
+      "evidencia": "marca.semVinculo",
+      "suprime": [
+        "TC-I04"
+      ],
+      "descricao": "A mensagem usa o nome de uma empresa, pede pagamento e não traz nenhum vínculo verificável com ela.",
+      "conclusao": "A mensagem cita {marca} e pede pagamento, mas nada nela se liga a um canal registrado de {marca}.",
+      "justificativa": "Usar o nome de uma empresa conhecida para pedir dinheiro é o golpe do falso representante.",
+      "limitacoes": "O problema é atribuído à mensagem, não à empresa citada.",
+      "acao": "Não faça o pagamento. Confirme o destinatário diretamente com a empresa, pelo canal registrado.",
+      "testes": [
+        "falso-representante"
+      ]
+    },
+    {
+      "id": "TC-A09",
+      "titulo": "Promessa de retorno garantido",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.retornoGarantido"
+        ]
+      },
+      "evidencia": "texto.retornoGarantido",
+      "descricao": "A mensagem promete retorno garantido, sem risco ou percentual fixo por dia, semana ou mês.",
+      "conclusao": "Promessa encontrada: \"{trecho}\".",
+      "justificativa": "Investimentos reais não garantem retorno sem risco; a promessa é um sinal clássico de pirâmide.",
+      "limitacoes": "Produtos de renda fixa podem citar rentabilidade contratada; a regra não distingue isso sozinha.",
+      "acao": "Não faça o pagamento. Confirme o destinatário diretamente com a empresa, pelo canal registrado.",
+      "testes": [
+        "retorno-garantido-pix"
+      ]
+    },
+    {
+      "id": "TC-A10",
+      "titulo": "Retorno garantido com pedido de pagamento",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.retornoGarantido",
+          "texto.pedePagamento"
+        ]
+      },
+      "evidencia": "texto.retornoGarantido",
+      "suprime": [
+        "TC-A09"
+      ],
+      "descricao": "A promessa de retorno garantido aparece junto com um pedido de pagamento ou aporte.",
+      "conclusao": "A mensagem promete retorno garantido e pede pagamento.",
+      "justificativa": "A combinação é típica de esquemas de investimento fraudulentos.",
+      "limitacoes": "Depende da forma como o texto foi escrito.",
+      "acao": "Não faça o pagamento. Confirme o destinatário diretamente com a empresa, pelo canal registrado.",
+      "testes": [
+        "retorno-garantido-pix"
+      ]
+    },
+    {
+      "id": "TC-A11",
+      "titulo": "Pagamento antecipado para liberar valor",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.pagamentoAntecipado"
+        ]
+      },
+      "evidencia": "texto.pagamentoAntecipado",
+      "descricao": "A mensagem condiciona receber ou sacar um valor a um pagamento antes.",
+      "conclusao": "Pedido de pagamento para liberar valor: \"{trecho}\".",
+      "justificativa": "Cobrar para liberar dinheiro é o padrão do golpe da taxa antecipada.",
+      "limitacoes": "Tarifas reais existem, mas são cobradas pelo próprio serviço, não por transferência a terceiros.",
+      "acao": "Não faça o pagamento. Confirme o destinatário diretamente com a empresa, pelo canal registrado.",
+      "testes": [
+        "taxa-liberacao"
+      ]
+    },
+    {
+      "id": "TC-A12",
+      "titulo": "Carteira parecida com uma oficial",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "carteira.parecida"
+        ]
+      },
+      "evidencia": "carteira.parecida",
+      "suprime": [
+        "TC-I08"
+      ],
+      "descricao": "O endereço começa e termina como uma carteira registrada, mas o meio é diferente.",
+      "conclusao": "{entidade} imita o início e o fim de {oficial} ({emissor}).",
+      "justificativa": "Envenenamento de endereço explora quem confere só as pontas.",
+      "limitacoes": "Compara os 4 primeiros e os 4 últimos caracteres após 0x.",
+      "acao": "Não envie para este endereço. Confira o endereço inteiro, caractere por caractere, no canal registrado.",
+      "testes": [
+        "carteira-parecida"
+      ]
+    },
+    {
+      "id": "TC-A13",
+      "titulo": "Carteira revogada",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "carteira.revogada"
+        ]
+      },
+      "evidencia": "carteira.revogada",
+      "descricao": "A carteira já foi registrada, mas a empresa revogou o registro.",
+      "conclusao": "{emissor} revogou a carteira {entidade}.",
+      "justificativa": "Carteiras antigas podem ter perdido o controle da empresa.",
+      "limitacoes": "O motivo da revogação não é informado.",
+      "acao": "Não envie para este endereço. Confira o endereço inteiro, caractere por caractere, no canal registrado.",
+      "testes": [
+        "lab-3-carteira-revogada"
+      ]
+    },
+    {
+      "id": "TC-A14",
+      "titulo": "Link com \"@\" antes do endereço",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.arroba"
+        ]
+      },
+      "evidencia": "link.arroba",
+      "descricao": "O navegador ignora o que vem antes do @: o destino real é outro.",
+      "conclusao": "O destino real deste link é {entidade}.",
+      "justificativa": "O truque esconde o domínio verdadeiro atrás de um nome conhecido.",
+      "limitacoes": "Nenhuma relevante para o formato; o destino é calculado pelo padrão de URL.",
+      "acao": "Não abra o link. Acesse a empresa digitando o endereço que você já conhece.",
+      "testes": [
+        "link-arroba"
+      ]
+    },
+    {
+      "id": "TC-A15",
+      "titulo": "Urgência com pedido de senha ou código",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.urgencia",
+          "texto.credencial"
+        ]
+      },
+      "evidencia": "texto.credencial",
+      "suprime": [
+        "TC-B06",
+        "TC-B05"
+      ],
+      "descricao": "A mensagem pressiona com prazo e pede um dado de acesso.",
+      "conclusao": "Pressão de tempo junto com pedido de dado de acesso.",
+      "justificativa": "Pressa reduz a chance de a pessoa conferir antes de entregar o código.",
+      "limitacoes": "Urgência sozinha não é sinal de golpe (ver TC-B05).",
+      "acao": "Não informe senhas nem códigos. Se já informou, troque a senha e avise a empresa pelo canal registrado.",
+      "testes": [
+        "credencial-urgente-sem-link"
+      ]
+    },
+    {
+      "id": "TC-A16",
+      "titulo": "Domínio registrado de outra empresa",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "marca.linkDeOutraEmpresa"
+        ]
+      },
+      "evidencia": "marca.linkDeOutraEmpresa",
+      "descricao": "A mensagem fala em nome de uma empresa, mas o link pertence ao domínio registrado de outra.",
+      "conclusao": "A mensagem cita {marca}, mas o link é de {emissor}.",
+      "justificativa": "Identidade alegada e destino precisam corresponder.",
+      "limitacoes": "Parcerias reais podem explicar a diferença; confirme pelo canal registrado.",
+      "acao": "Confirme pelo canal registrado da empresa antes de agir.",
+      "testes": [
+        "link-de-outra-empresa"
+      ]
+    },
+    {
+      "id": "TC-A17",
+      "titulo": "Atualização cadastral com link fora do registro",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.atualizacaoCadastral",
+          "link.foraDoRegistro"
+        ]
+      },
+      "evidencia": "texto.atualizacaoCadastral",
+      "descricao": "A mensagem pede atualização de cadastro e aponta para um domínio que não está no registro.",
+      "conclusao": "Pedido de atualização cadastral com destino em {dominioLink}, fora do registro.",
+      "justificativa": "Falsos recadastramentos levam a páginas que copiam o visual da empresa para coletar dados.",
+      "limitacoes": "Empresas fora do registro também pedem atualização legítima; confirme pelo canal que você já conhece.",
+      "acao": "Não abra o link. Acesse a empresa digitando o endereço que você já conhece.",
+      "testes": [
+        "recadastro-link-externo"
+      ]
+    },
+    {
+      "id": "TC-A18",
+      "titulo": "Cobrança com link fora do registro",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.cobranca",
+          "link.foraDoRegistro"
+        ]
+      },
+      "evidencia": "texto.cobranca",
+      "descricao": "A mensagem fala de fatura, boleto ou pendência e traz um link fora do registro.",
+      "conclusao": "Cobrança com destino em {dominioLink}, fora do registro.",
+      "justificativa": "Boletos e faturas falsos chegam por link para trocar o beneficiário do pagamento.",
+      "limitacoes": "O Trust Code não lê boletos nem confere o beneficiário.",
+      "acao": "Não faça o pagamento. Confirme o destinatário diretamente com a empresa, pelo canal registrado.",
+      "testes": [
+        "cobranca-link-externo"
+      ]
+    },
+    {
+      "id": "TC-B01",
+      "titulo": "Link encurtado",
+      "categoria": "alerta",
+      "gravidade": "baixa",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.encurtador"
+        ]
+      },
+      "evidencia": "link.encurtador",
+      "descricao": "O destino final fica escondido atrás de um encurtador.",
+      "conclusao": "{entidade} é um encurtador; o destino final não foi aberto nem conferido.",
+      "justificativa": "Encurtadores escondem o domínio real. Sozinho, não indica golpe.",
+      "limitacoes": "O Trust Code não abre o link para descobrir o destino.",
+      "testes": [
+        "encurtador"
+      ]
+    },
+    {
+      "id": "TC-B02",
+      "titulo": "Endereço numérico (IP)",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.ip"
+        ]
+      },
+      "evidencia": "link.ip",
+      "descricao": "O link aponta para um número, não para um domínio.",
+      "conclusao": "O link aponta direto para o IP {entidade}.",
+      "justificativa": "Empresas raramente enviam links para IP; dificulta saber o dono.",
+      "limitacoes": "Equipamentos de rede locais usam IP legitimamente.",
+      "acao": "Não abra o link. Acesse a empresa digitando o endereço que você já conhece.",
+      "testes": [
+        "link-ip"
+      ]
+    },
+    {
+      "id": "TC-B03",
+      "titulo": "Letras de outros alfabetos no domínio",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.punycode"
+        ]
+      },
+      "evidencia": "link.punycode",
+      "descricao": "O domínio usa codificação de caracteres especiais (punycode).",
+      "conclusao": "{entidade} usa caracteres que podem imitar letras comuns.",
+      "justificativa": "Letras de outros alfabetos imitam nomes conhecidos.",
+      "limitacoes": "Domínios com acentos legítimos também usam punycode.",
+      "acao": "Não abra o link. Acesse a empresa digitando o endereço que você já conhece.",
+      "testes": [
+        "link-punycode"
+      ]
+    },
+    {
+      "id": "TC-B04",
+      "titulo": "Link sem HTTPS",
+      "categoria": "alerta",
+      "gravidade": "baixa",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.semHttps"
+        ]
+      },
+      "evidencia": "link.semHttps",
+      "descricao": "O link usa http://, sem criptografia.",
+      "conclusao": "{entidade} foi enviado com http://.",
+      "justificativa": "Canais oficiais costumam usar https://. HTTPS, porém, não prova origem.",
+      "limitacoes": "Sinal fraco: golpes também usam HTTPS.",
+      "testes": [
+        "link-http"
+      ]
+    },
+    {
+      "id": "TC-B05",
+      "titulo": "Linguagem de urgência",
+      "categoria": "alerta",
+      "gravidade": "baixa",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.urgencia"
+        ]
+      },
+      "evidencia": "texto.urgencia",
+      "descricao": "A mensagem usa linguagem de pressa ou prazo.",
+      "conclusao": "Linguagem de urgência: \"{trecho}\".",
+      "justificativa": "Mensagens legítimas também podem ser urgentes; por isso, sozinha, esta regra não eleva o risco.",
+      "limitacoes": "Serve para contexto e para combinar com outras regras.",
+      "testes": [
+        "urgente-legitimo",
+        "credencial-urgente-sem-link"
+      ]
+    },
+    {
+      "id": "TC-B06",
+      "titulo": "Pedido de senha ou código",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.credencial"
+        ]
+      },
+      "evidencia": "texto.credencial",
+      "descricao": "A mensagem pede senha, código de verificação ou token.",
+      "conclusao": "Pedido de dado de acesso: \"{trecho}\".",
+      "justificativa": "Empresas sérias não pedem senha ou código por mensagem.",
+      "limitacoes": "Frases negativas (\"não pedimos senha\") são ignoradas; pedidos muito indiretos podem escapar.",
+      "acao": "Não informe senhas nem códigos. Se já informou, troque a senha e avise a empresa pelo canal registrado.",
+      "testes": [
+        "credencial-urgente-sem-link",
+        "aviso-oficial-nao-pedimos"
+      ]
+    },
+    {
+      "id": "TC-F01",
+      "titulo": "Comunicado com assinatura válida e texto correspondente",
+      "categoria": "favoravel",
+      "gravidade": "info",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "comunicado.confirmado"
+        ]
+      },
+      "evidencia": "comunicado.confirmado",
+      "descricao": "Assinatura válida pela raiz de confiança, texto igual ao assinado, comunicado vigente e não revogado.",
+      "conclusao": "Origem deste comunicado verificada: assinatura válida de {emissor} e conteúdo correspondente ao registro {entidade}.",
+      "justificativa": "Só quem tem a chave privada da empresa produz essa assinatura para esse texto.",
+      "limitacoes": "Confirma a origem do texto, não a rentabilidade ou a qualidade de uma oferta.",
+      "acao": "Origem confirmada. Mesmo assim, leia com atenção antes de autorizar qualquer pagamento.",
+      "testes": [
+        "comunicado-oficial",
+        "urgente-legitimo"
+      ]
+    },
+    {
+      "id": "TC-F02",
+      "titulo": "Link em domínio registrado",
+      "categoria": "favoravel",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.dominioRegistrado"
+        ]
+      },
+      "evidencia": "link.dominioRegistrado",
+      "descricao": "O domínio do link consta como domínio ativo de uma empresa no registro assinado.",
+      "conclusao": "{entidade} pertence ao domínio registrado de {emissor}.",
+      "justificativa": "O registro é assinado pela empresa e conferido pela raiz de confiança.",
+      "limitacoes": "Mostra para onde o link aponta, não quem enviou a mensagem.",
+      "acao": "O link aponta para um domínio registrado. Isso não confirma quem enviou a mensagem.",
+      "testes": [
+        "comunicado-oficial",
+        "link-oficial"
+      ]
+    },
+    {
+      "id": "TC-F03",
+      "titulo": "Carteira registrada",
+      "categoria": "favoravel",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "carteira.oficial"
+        ]
+      },
+      "evidencia": "carteira.oficial",
+      "descricao": "O endereço consta como carteira ativa de uma empresa no registro assinado.",
+      "conclusao": "{entidade} é a carteira registrada \"{titulo}\" de {emissor}.",
+      "justificativa": "O registro é assinado pela empresa e conferido pela raiz de confiança.",
+      "limitacoes": "Não verifica saldo, histórico nem se o pedido de pagamento é legítimo.",
+      "acao": "Carteira registrada. Confira se o pedido de pagamento foi feito pela empresa, pelo canal registrado.",
+      "testes": [
+        "carteira-oficial"
+      ]
+    },
+    {
+      "id": "TC-I01",
+      "titulo": "Mensagem incompleta",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "entrada.truncada"
+        ]
+      },
+      "evidencia": "entrada.truncada",
+      "descricao": "Só parte da mensagem estava disponível (por exemplo, notificação cortada).",
+      "conclusao": "Recebemos só parte da mensagem; o restante não foi analisado.",
+      "justificativa": "Sinais importantes podem estar na parte que faltou.",
+      "limitacoes": "Reduz a confiança em qualquer conclusão.",
+      "acao": "Abra a mensagem completa e analise de novo.",
+      "testes": [
+        "truncada-sem-vinculo",
+        "truncada-com-codigo"
+      ]
+    },
+    {
+      "id": "TC-I02",
+      "titulo": "Conteúdo ocultado pelo sistema",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "entrada.oculta"
+        ]
+      },
+      "evidencia": "entrada.oculta",
+      "descricao": "O Android ou o aplicativo ocultou o conteúdo (dados sensíveis ou tela de bloqueio).",
+      "conclusao": "Conteúdo ocultado pelo sistema: não analisado.",
+      "justificativa": "A ocultação protege dados sensíveis e é respeitada.",
+      "limitacoes": "Sem conteúdo, não há conclusão sobre a mensagem.",
+      "acao": "Abra a mensagem no aplicativo e cole o texto aqui, se quiser analisar.",
+      "testes": [
+        "oculta"
+      ]
+    },
+    {
+      "id": "TC-I03",
+      "titulo": "Sem texto analisável",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "entrada.semTexto"
+        ]
+      },
+      "evidencia": "entrada.semTexto",
+      "descricao": "Não havia texto disponível (por exemplo, só imagem).",
+      "conclusao": "Conteúdo indisponível para análise.",
+      "justificativa": "Não inventamos resultado para o que não foi lido.",
+      "limitacoes": "Imagens não são lidas nesta versão (sem OCR).",
+      "acao": "Cole o texto da mensagem para analisar.",
+      "testes": [
+        "sem-texto"
+      ]
+    },
+    {
+      "id": "TC-I04",
+      "titulo": "Identidade alegada sem vínculo verificável",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "marca.semVinculo"
+        ]
+      },
+      "evidencia": "marca.semVinculo",
+      "descricao": "A mensagem cita uma empresa, mas nada nela se liga a um registro assinado dessa empresa.",
+      "conclusao": "Cita {marca}, sem vínculo verificável com o registro de {marca}.",
+      "justificativa": "Citar um nome não prova identidade.",
+      "limitacoes": "Não significa que a mensagem seja falsa.",
+      "testes": [
+        "marca-sem-vinculo-neutra",
+        "falso-representante"
+      ]
+    },
+    {
+      "id": "TC-I05",
+      "titulo": "Revogação não confirmada",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "fonte.revogacaoIndisponivel"
+        ]
+      },
+      "evidencia": "fonte.revogacaoIndisponivel",
+      "descricao": "A lista de revogação da empresa está ausente, vencida ou com assinatura inválida.",
+      "conclusao": "Não foi possível confirmar se {emissor} revogou o item: lista {situacao}.",
+      "justificativa": "Sem lista atual, um registro antigo pode ter sido cancelado sem sabermos.",
+      "limitacoes": "Reduz a confiança de resultados favoráveis.",
+      "testes": [
+        "revogacao-vencida"
+      ]
+    },
+    {
+      "id": "TC-I06",
+      "titulo": "Código de comunicado desconhecido",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "comunicado.desconhecido"
+        ]
+      },
+      "evidencia": "comunicado.desconhecido",
+      "descricao": "A mensagem cita um código que não está no registro.",
+      "conclusao": "O código {entidade} não consta no registro.",
+      "justificativa": "Sem registro, o código não comprova nada.",
+      "limitacoes": "Pode ser um código real de empresa fora do registro.",
+      "testes": [
+        "codigo-desconhecido"
+      ]
+    },
+    {
+      "id": "TC-I07",
+      "titulo": "Domínio fora do registro",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "link.foraDoRegistro"
+        ]
+      },
+      "evidencia": "link.foraDoRegistro",
+      "descricao": "O domínio do link não pertence a nenhuma empresa do registro.",
+      "conclusao": "{entidade} não consta no registro.",
+      "justificativa": "Não estar no registro não comprova fraude.",
+      "limitacoes": "O registro de laboratório tem só duas empresas fictícias.",
+      "testes": [
+        "dominio-desconhecido"
+      ]
+    },
+    {
+      "id": "TC-I08",
+      "titulo": "Carteira fora do registro",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "estrutural",
+      "condicoes": {
+        "todos": [
+          "carteira.foraDoRegistro"
+        ]
+      },
+      "evidencia": "carteira.foraDoRegistro",
+      "descricao": "O endereço não consta como carteira de nenhuma empresa do registro.",
+      "conclusao": "{entidade} não consta no registro.",
+      "justificativa": "Não estar no registro não comprova fraude.",
+      "limitacoes": "Não consulta a blockchain.",
+      "testes": [
+        "carteira-desconhecida"
+      ]
+    },
+    {
+      "id": "TC-I09",
+      "titulo": "Texto incompleto impede a comparação",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "comunicado.incomparavel"
+        ]
+      },
+      "evidencia": "comunicado.incomparavel",
+      "descricao": "A mensagem cita um código válido, mas chegou incompleta: não dá para comparar com o texto assinado.",
+      "conclusao": "O código {entidade} é de {emissor}, mas a mensagem chegou cortada e não pôde ser comparada.",
+      "justificativa": "Comparar texto parcial geraria um falso alarme de texto diferente.",
+      "limitacoes": "Abra a mensagem completa e verifique de novo.",
+      "acao": "Abra a mensagem completa e analise de novo.",
+      "testes": [
+        "truncada-com-codigo"
+      ]
+    },
+    {
+      "id": "TC-I10",
+      "titulo": "Registro assinado indisponível",
+      "categoria": "ausente",
+      "gravidade": "info",
+      "forca": "criptografica",
+      "condicoes": {
+        "todos": [
+          "fonte.registroIndisponivel"
+        ]
+      },
+      "evidencia": "fonte.registroIndisponivel",
+      "descricao": "O registro assinado ou a raiz de confiança não puderam ser carregados.",
+      "conclusao": "Fonte indisponível: {trecho}",
+      "justificativa": "Sem a fonte, nenhuma origem pode ser confirmada.",
+      "limitacoes": "Os padrões de texto ainda são avaliados, mas a conclusão fica limitada.",
+      "acao": "Tente de novo. Até conseguir, confirme com a empresa por um canal que você já conhece.",
+      "testes": [
+        "fonte-indisponivel"
+      ]
+    },
+    {
+      "id": "TC-C01",
+      "titulo": "Negociação direcionada a domínio não confirmado",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "contexto.negociacaoExterna"
+        ]
+      },
+      "evidencia": "contexto.negociacaoExterna",
+      "descricao": "Negociação direcionada a domínio não confirmado.",
+      "conclusao": "Há um convite para acessar {entidade} durante uma negociação; o vínculo desse domínio não foi confirmado.",
+      "justificativa": "Confirmar a identidade e o destino antes de agir reduz a exposição a pedidos enganosos. A regra é uma interpretação da equipe, não um detector fornecido pelo CERT.br.",
+      "limitacoes": "Links de anúncios legítimos também podem estar fora do registro. A proximidade de palavras é uma heurística, não prova de fraude.",
+      "acao": "Confira o vendedor e o domínio por um canal independente antes de enviar dinheiro, documentos ou códigos.",
+      "testes": [
+        "negociacao-link",
+        "negociacao-neutra",
+        "negociacao-negada",
+        "negociacao-sem-registro"
+      ],
+      "referencias": [
+        {
+          "nome": "CERT.br - Golpes: Evite Fraudes",
+          "url": "https://cartilha.cert.br/fasciculos/",
+          "consultadoEm": "2026-12-05",
+          "tipo": "orientacao; nao consulta de reputacao"
+        }
+      ]
+    },
+    {
+      "id": "TC-C02",
+      "titulo": "Pagamento antecipado para reservar veículo",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.taxaVeiculo"
+        ]
+      },
+      "evidencia": "texto.taxaVeiculo",
+      "descricao": "Pagamento antecipado para reservar veículo.",
+      "conclusao": "A mensagem solicita taxa ou sinal antes de reservar ou liberar um veículo: \"{trecho}\".",
+      "justificativa": "Confirmar a identidade e o destino antes de agir reduz a exposição a pedidos enganosos. A regra é uma interpretação da equipe, não um detector fornecido pelo CERT.br.",
+      "limitacoes": "Sinais e reservas podem existir em negociações legítimas. O motor não confirma vendedor, contrato nem beneficiário.",
+      "acao": "Confirme o vendedor, o veículo e os dados do beneficiário antes de pagar.",
+      "testes": [
+        "taxa-carro",
+        "taxa-carro-negada"
+      ],
+      "referencias": [
+        {
+          "nome": "CERT.br - Golpes: Evite Fraudes",
+          "url": "https://cartilha.cert.br/fasciculos/",
+          "consultadoEm": "2026-12-05",
+          "tipo": "orientacao; nao consulta de reputacao"
+        }
+      ]
+    },
+    {
+      "id": "TC-C03",
+      "titulo": "Código de segurança solicitado em negociação",
+      "categoria": "alerta",
+      "gravidade": "alta",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.codigoNegociacao"
+        ]
+      },
+      "evidencia": "texto.codigoNegociacao",
+      "descricao": "Código de segurança solicitado em negociação.",
+      "conclusao": "A negociação solicita compartilhamento de código de segurança: \"{trecho}\".",
+      "justificativa": "Confirmar a identidade e o destino antes de agir reduz a exposição a pedidos enganosos. A regra é uma interpretação da equipe, não um detector fornecido pelo CERT.br.",
+      "limitacoes": "A classificação depende do texto. Não confirma quem enviou a mensagem nem interpreta imagens ou áudios.",
+      "acao": "Não compartilhe códigos de acesso ou confirmação com o interlocutor. Confira a operação diretamente no serviço que emitiu o código.",
+      "testes": [
+        "codigo-negociacao",
+        "codigo-negociacao-negado"
+      ],
+      "referencias": [
+        {
+          "nome": "CERT.br - Golpes: Evite Fraudes",
+          "url": "https://cartilha.cert.br/fasciculos/",
+          "consultadoEm": "2026-12-05",
+          "tipo": "orientacao; nao consulta de reputacao"
+        }
+      ],
+      "suprime": [
+        "TC-B06"
+      ]
+    },
+    {
+      "id": "TC-C04",
+      "titulo": "Cobrança para liberar entrega",
+      "categoria": "alerta",
+      "gravidade": "media",
+      "forca": "heuristica",
+      "condicoes": {
+        "todos": [
+          "texto.taxaEntrega"
+        ]
+      },
+      "evidencia": "texto.taxaEntrega",
+      "descricao": "Cobrança para liberar entrega.",
+      "conclusao": "A mensagem pede pagamento para liberar uma entrega: \"{trecho}\".",
+      "justificativa": "Confirmar a identidade e o destino antes de agir reduz a exposição a pedidos enganosos. A regra é uma interpretação da equipe, não um detector fornecido pelo CERT.br.",
+      "limitacoes": "Cobranças legítimas podem existir. O texto sozinho não confirma a entrega, o remetente ou o destinatário do pagamento.",
+      "acao": "Consulte a entrega pelo aplicativo ou canal oficial que você já utiliza antes de pagar.",
+      "testes": [
+        "taxa-entrega",
+        "taxa-entrega-negada"
+      ],
+      "referencias": [
+        {
+          "nome": "CERT.br - Golpes: Evite Fraudes",
+          "url": "https://cartilha.cert.br/fasciculos/",
+          "consultadoEm": "2026-12-05",
+          "tipo": "orientacao; nao consulta de reputacao"
+        }
+      ],
+      "suprime": [
+        "TC-A11"
+      ]
+    }
+  ]
+}

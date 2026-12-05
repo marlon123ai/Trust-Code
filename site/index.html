@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust Code — Antes de confiar, veja as evidências</title>
+  <meta name="description" content="Mensagens, links e identidades analisados com motivos que você pode conferir. Análise local, sem IA generativa.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07111F">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 17v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-atencao" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5.5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-verificado" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 4.7 3.4 8.6 8 10 4.6-1.4 8-5.3 8-10v-6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-duvida" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6M12 17v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-oculto" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fonte" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-celular" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="limite topo-linha">
+      <a class="marca" href="#inicio" aria-label="Trust Code, início">
+        <img src="img/icone.svg" alt="" width="32" height="32">
+        <span>Trust Code</span>
+      </a>
+      <nav aria-label="Seções">
+        <ul class="nav">
+          <li><a href="#verificar">Verificar</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#demonstracao">Demonstração</a></li>
+          <li><a href="#transacoes">Transações</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="#android">Android</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="limite palco">
+    <div class="palco-texto">
+    <!-- 1. Início -->
+    <section id="inicio" class="heroi" aria-labelledby="titulo-heroi">
+        <div class="heroi-texto">
+          <p class="sobretitulo">Projeto do HackLab Glina · versão de laboratório</p>
+          <h1 id="titulo-heroi">Antes de confiar, veja as evidências.</h1>
+          <p class="lide">Mensagens, links e identidades analisados com motivos que você pode conferir. Tudo roda no seu aparelho, com regras públicas e verificação de assinatura digital, sem IA generativa.</p>
+          <div class="acoes-heroi">
+            <a class="botao botao-primario" href="#verificar">Verificar uma mensagem <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+            <a class="botao botao-secundario" href="#demonstracao">Ver a demonstração</a>
+          </div>
+          <ul class="tres-dimensoes" aria-label="O resultado tem três partes">
+            <li><strong>Risco observado</strong><span>baixo nos itens verificados, atenção, alto ou inconclusivo</span></li>
+            <li><strong>Confiança</strong><span>baixa, média ou alta, conforme a força das evidências</span></li>
+            <li><strong>Cobertura</strong><span>o que foi analisado e o que ficou de fora</span></li>
+          </ul>
+        </div>
+    </section>
+
+    <!-- 2. Verificador -->
+    <section id="verificar" class="secao secao-verificar" aria-labelledby="titulo-verificar">
+        <div class="cabeca-secao">
+          <h2 id="titulo-verificar">Verificar</h2>
+          <p>Cole a mensagem inteira, ou só o link, o código do comunicado (como AUR-001) ou a carteira (0x…). A análise acontece neste navegador: nada é enviado.</p>
+        </div>
+
+        <div class="aviso-lab" role="note">
+          <svg class="icone" aria-hidden="true"><use href="#i-fonte"/></svg>
+          <p><strong>Registro de laboratório.</strong> As empresas registradas (Aurora Investimentos e Banco Horizonte) e os domínios <code>.example</code> são fictícios. Mensagens sobre empresas reais vão aparecer como "fora do registro".</p>
+        </div>
+
+        <form id="form-verificar" class="painel formulario" novalidate>
+          <label for="campo-texto" class="rotulo">Mensagem, link, código ou carteira</label>
+          <textarea id="campo-texto" name="texto" rows="6" maxlength="8000" spellcheck="false" aria-describedby="ajuda-texto erro-texto contador-texto"
+            placeholder="Exemplo: Aurora Investimentos: atualize seu cadastro em aurora-cadastro.example até hoje."></textarea>
+          <div class="linha-ajuda">
+            <p id="ajuda-texto" class="ajuda">Não cole senhas, códigos de verificação nem dados de cartão.</p>
+            <p id="contador-texto" class="contador" aria-live="off">0 / 8.000</p>
+          </div>
+          <p id="erro-texto" class="erro-campo" hidden></p>
+          <label class="opcao">
+            <input type="checkbox" id="campo-truncada" name="truncada">
+            <span>A mensagem chegou cortada (por exemplo, só a prévia da notificação)</span>
+          </label>
+          <div class="acoes-form">
+            <button type="submit" id="botao-analisar" class="botao botao-primario" disabled>Analisar</button>
+            <button type="button" id="botao-limpar" class="botao botao-texto">Limpar</button>
+          </div>
+          <p id="estado-motor" class="estado-motor" role="status">Carregando o motor e o registro assinado…</p>
+        </form>
+
+        <div id="resultado" class="resultado" hidden tabindex="-1" aria-labelledby="resultado-titulo"></div>
+    </section>
+    </div>
+
+    <div class="palco-olho">
+        <figure class="olho-palco" aria-describedby="olho-legenda">
+          <canvas id="olho-canvas" class="olho-canvas" width="480" height="480" aria-hidden="true"></canvas>
+          <div id="olho-2d" class="olho-2d" hidden aria-hidden="true">
+            <svg viewBox="0 0 200 200"><circle class="o2-aro" cx="100" cy="100" r="92"/><circle class="o2-globo" cx="100" cy="100" r="74"/><circle class="o2-iris" cx="100" cy="100" r="36"/><circle class="o2-pupila" cx="100" cy="100" r="14"/><circle class="o2-brilho" cx="86" cy="84" r="6"/></svg>
+          </div>
+          <figcaption id="olho-legenda" class="olho-legenda" aria-live="polite">
+            <svg class="icone" aria-hidden="true"><use href="#i-duvida"/></svg><span>Carregando o motor…</span>
+          </figcaption>
+        </figure>
+    </div>
+    </div>
+
+    <!-- 3. Como funciona -->
+    <section id="como-funciona" class="secao secao-alt" aria-labelledby="titulo-como">
+      <div class="limite">
+        <div class="cabeca-secao">
+          <h2 id="titulo-como">Como funciona</h2>
+          <p>Um motor determinístico e auditável: as mesmas entradas sempre dão o mesmo resultado, e cada conclusão aponta a regra e o fato que a sustentam.</p>
+        </div>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">1</span>
+            <h3>Entrada</h3>
+            <p>O motor separa o que dá para conferir: links e o domínio real de cada um, códigos de comunicado, carteiras e empresas citadas. O nome de uma empresa nunca é tratado como prova de identidade.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">2</span>
+            <h3>Análise</h3>
+            <p>Confere a assinatura digital do registro (ECDSA P-256) com uma raiz de confiança que vem com o Trust Code, nunca com a mensagem. Verifica validade, revogação e se o texto é o mesmo que a empresa assinou. Depois aplica <span id="contagem-regras">as</span> regras do catálogo público.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">3</span>
+            <h3>Evidências</h3>
+            <p>O relatório separa evidências favoráveis, sinais de alerta e o que não foi possível verificar, com fonte, horário e a ação recomendada.</p>
+          </li>
+        </ol>
+        <div class="grade-dupla">
+          <div class="painel">
+            <h3>O que uma regra precisa ter</h3>
+            <p>Identificador, condições, gravidade, força da evidência (criptográfica, estrutural ou de padrão de texto), justificativa, limitações e testes. Palavras soltas não bastam: "urgente" sozinho nunca eleva o risco, porque mensagens legítimas também são urgentes.</p>
+          </div>
+          <div class="painel">
+            <h3>O que o Trust Code não faz</h3>
+            <p>Não abre links recebidos, não consulta bancos, órgãos públicos ou serviços de reputação (não há integração), não lê imagens e não usa modelos generativos. Quando falta informação, o resultado diz "inconclusivo" em vez de inventar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Demonstração -->
+    <section id="demonstracao" class="secao" aria-labelledby="titulo-demo">
+      <div class="limite">
+        <div class="cabeca-secao">
+          <h2 id="titulo-demo">Demonstração</h2>
+          <p>Casos fictícios do laboratório. Cada botão coloca a mensagem no verificador e roda a análise de verdade, com o mesmo motor. As falhas marcadas foram inseridas de propósito para mostrar que o motor as recusa.</p>
+        </div>
+        <ul id="lista-demo" class="lista-demo"></ul>
+      </div>
+    </section>
+
+    <!-- 5. Laboratório -->
+    <section id="laboratorio" class="secao secao-alt" aria-labelledby="titulo-lab">
+      <div class="limite">
+        <div class="cabeca-secao">
+          <h2 id="titulo-lab">Laboratório: três falhas inseridas de propósito</h2>
+          <p>Conferido agora, neste navegador, com a chave pública de cada empresa na raiz de confiança.</p>
+        </div>
+        <div class="tabela-rolagem" role="region" aria-labelledby="titulo-lab" tabindex="0">
+          <table class="tabela">
+            <thead><tr><th scope="col">Falha</th><th scope="col">O que foi feito</th><th scope="col">Situação verificada agora</th></tr></thead>
+            <tbody id="tabela-lab"><tr><td colspan="3">Carregando…</td></tr></tbody>
+          </table>
+        </div>
+        <h3 class="subtitulo">Raiz de confiança</h3>
+        <ul id="lista-raiz" class="lista-raiz"></ul>
+      </div>
+    </section>
+
+    <!-- 6. Transações -->
+    <section id="transacoes" class="secao" aria-labelledby="titulo-tx">
+      <div class="limite">
+        <div class="cabeca-secao">
+          <h2 id="titulo-tx">Entender uma transação</h2>
+          <p>Antes de assinar uma transação de token, veja o que ela pede: função, destino, valor e permissões. Decodificar não é simular: nada é executado.</p>
+        </div>
+        <div class="grade-tx">
+          <form id="form-tx" class="painel formulario" novalidate>
+            <label for="tx-dados" class="rotulo">Dados da transação</label>
+            <textarea id="tx-dados" rows="4" spellcheck="false" class="mono" aria-describedby="tx-erro" placeholder="0x095ea7b3…"></textarea>
+            <label for="tx-contrato" class="rotulo">Contrato do token <span class="opcional">(opcional)</span></label>
+            <input id="tx-contrato" type="text" class="mono" spellcheck="false" autocomplete="off" placeholder="0x…">
+            <label for="tx-esperado" class="rotulo">Valor combinado da compra <span class="opcional">(opcional)</span></label>
+            <input id="tx-esperado" type="text" inputmode="decimal" autocomplete="off" placeholder="50,5">
+            <p id="tx-erro" class="erro-campo" hidden></p>
+            <div class="acoes-form">
+              <button type="submit" id="botao-tx" class="botao botao-primario" disabled>Decodificar</button>
+            </div>
+            <p class="ajuda">Exemplos fictícios:</p>
+            <div id="exemplos-tx" class="exemplos"></div>
+          </form>
+          <div id="resultado-tx" class="resultado resultado-tx" hidden tabindex="-1" aria-labelledby="tx-titulo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Privacidade e cobertura -->
+    <section id="privacidade" class="secao secao-alt" aria-labelledby="titulo-priv">
+      <div class="limite">
+        <div class="cabeca-secao">
+          <h2 id="titulo-priv">Privacidade e cobertura</h2>
+        </div>
+        <div class="grade-dupla">
+          <div class="painel">
+            <h3><svg class="icone" aria-hidden="true"><use href="#i-cadeado"/></svg> O que acontece com o que você cola</h3>
+            <ul class="lista-simples">
+              <li>A análise roda neste navegador. O texto não é enviado a nenhum servidor.</li>
+              <li>Nada é guardado: ao fechar a página ou tocar em "Apagar análise", tudo some.</li>
+              <li>O relatório mostra só trechos curtos, e troca sequências de 4 ou mais dígitos por ••••.</li>
+              <li>Sem cadastro, sem login, sem cookies e sem ferramentas de análise de uso.</li>
+            </ul>
+          </div>
+          <div class="painel">
+            <h3><svg class="icone" aria-hidden="true"><use href="#i-oculto"/></svg> O que fica de fora</h3>
+            <ul class="lista-simples">
+              <li>Quem enviou a mensagem (número ou perfil).</li>
+              <li>O destino final dos links: eles não são abertos.</li>
+              <li>Imagens, áudios e anexos.</li>
+              <li>Empresas que não estão no registro de laboratório.</li>
+              <li>Bancos, órgãos públicos e serviços de reputação: não há integração.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Android -->
+    <section id="android" class="secao" aria-labelledby="titulo-android">
+      <div class="limite">
+        <div class="cabeca-secao">
+          <h2 id="titulo-android">No Android</h2>
+          <p>Um site não lê notificações nem outros aplicativos. Para isso existe o app Trust Code, que está em desenvolvimento.</p>
+        </div>
+        <div class="grade-dupla">
+          <div class="painel">
+            <h3><svg class="icone" aria-hidden="true"><use href="#i-celular"/></svg> Como vai funcionar</h3>
+            <ol class="lista-simples lista-numerada">
+              <li><strong>Notificações:</strong> você autoriza nas configurações do Android e escolhe quais aplicativos serão analisados. O app usa só o texto que a notificação traz.</li>
+              <li><strong>Analisar esta tela:</strong> um modo separado e opcional, com consentimento próprio, que lê o texto visível quando você pede.</li>
+              <li><strong>Alerta:</strong> quando há motivo relevante, um aviso local com o motivo e acesso ao relatório.</li>
+              <li><strong>Controle:</strong> pausa, escolha de aplicativos, histórico local opcional e exclusão.</li>
+            </ol>
+          </div>
+          <div class="painel painel-destaque">
+            <h3>Download</h3>
+            <p><strong>O APK ainda não foi gerado.</strong> Quando existir, ele aparecerá aqui com versão, tamanho e instruções de instalação. Nada de pedir para desativar o Play Protect.</p>
+            <p class="ajuda">O mesmo motor e o mesmo catálogo de regras serão usados no app.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="limite rodape-linha">
+      <p><strong>Trust Code</strong> · projeto de hackathon · dados de laboratório fictícios</p>
+      <p id="versoes" class="ajuda">Motor e regras: carregando…</p>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">O verificador precisa de JavaScript. O restante da página pode ser lido normalmente.</p></noscript>
+
+  <script src="../motor/registro.js"></script>
+  <script src="../motor/motor.js"></script>
+  <script src="../motor/transacao.js"></script>
+  <script src="js/dados-lab.js"></script>
+  <script src="js/olho.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

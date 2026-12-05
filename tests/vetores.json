@@ -1,0 +1,840 @@
+{
+  "formato": "trustcode-vetores-v1",
+  "tipo": "calibracao",
+  "aviso": "Vetores de CALIBRAÇÃO, escritos junto com as regras para conferir que cada regra faz o que diz. Não medem acerto: a avaliação usa mensagens escritas pela equipe que o motor nunca viu (ver docs/AVALIACAO.md). Valem para o motor do site e para o do app.",
+  "substituicoes": "{TEXTO:ID} vira o texto de tests/lab.json (TEXTOS); {END:nome} vira o endereço de tests/lab.json (ENDERECOS).",
+  "agoraPadrao": "2026-12-04T12:00:00Z",
+  "vetores": [
+    {
+      "id": "comunicado-oficial",
+      "entrada": {
+        "texto": "{TEXTO:AUR-001}"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "confianca": "alta",
+        "cobertura": "completa",
+        "regras": [
+          "TC-F01",
+          "TC-F02"
+        ]
+      }
+    },
+    {
+      "id": "aviso-oficial-nao-pedimos",
+      "entrada": {
+        "texto": "{TEXTO:AUR-001}"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "ausentes": [
+          "TC-B06",
+          "TC-A07",
+          "TC-A08"
+        ]
+      }
+    },
+    {
+      "id": "urgente-legitimo",
+      "descricao": "Comunicado verdadeiro com URGENTE: urgência sozinha não eleva o risco.",
+      "entrada": {
+        "texto": "{TEXTO:AUR-004}"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "confianca": "alta",
+        "regras": [
+          "TC-F01",
+          "TC-B05"
+        ]
+      }
+    },
+    {
+      "id": "lab-1-adulterado",
+      "entrada": {
+        "texto": "{TEXTO:AUR-003-ADULTERADO}"
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "alta",
+        "regras": [
+          "TC-A01"
+        ],
+        "ausentes": [
+          "TC-F01"
+        ]
+      }
+    },
+    {
+      "id": "lab-2-chave-externa",
+      "entrada": {
+        "texto": "{TEXTO:AUR-900}"
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "alta",
+        "regras": [
+          "TC-A01",
+          "TC-A06",
+          "TC-A17",
+          "TC-I04"
+        ],
+        "ausentes": [
+          "TC-F01",
+          "TC-F02"
+        ]
+      }
+    },
+    {
+      "id": "lab-3-revogado",
+      "entrada": {
+        "texto": "{TEXTO:AUR-002}"
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "alta",
+        "regras": [
+          "TC-A03"
+        ],
+        "ausentes": [
+          "TC-F01"
+        ]
+      }
+    },
+    {
+      "id": "lab-3-carteira-revogada",
+      "entrada": {
+        "texto": "Envie o aporte para {END:carteiraAntiga}"
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "alta",
+        "regras": [
+          "TC-A13"
+        ],
+        "ausentes": [
+          "TC-F03"
+        ]
+      }
+    },
+    {
+      "id": "comunicado-expirado",
+      "entrada": {
+        "texto": "{TEXTO:AUR-005}"
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "alta",
+        "regras": [
+          "TC-A04"
+        ],
+        "ausentes": [
+          "TC-F01"
+        ]
+      }
+    },
+    {
+      "id": "codigo-copiado",
+      "descricao": "Código verdadeiro colado em outro texto.",
+      "entrada": {
+        "texto": "Aurora Investimentos: para liberar seu bônus pague a taxa de liberação via pix. Comunicado AUR-001."
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "alta",
+        "regras": [
+          "TC-A02",
+          "TC-A11"
+        ],
+        "ausentes": [
+          "TC-F01",
+          "TC-I04"
+        ]
+      }
+    },
+    {
+      "id": "codigo-desconhecido",
+      "entrada": {
+        "texto": "Segue o comunicado XYZ-123 com as novidades do mês."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "confianca": "baixa",
+        "regras": [
+          "TC-I06"
+        ]
+      }
+    },
+    {
+      "id": "link-oficial",
+      "descricao": "Subdomínio coberto pelo escopo dominio-e-subdominios.",
+      "entrada": {
+        "texto": "Seu extrato está em https://app.aurora.example/extrato"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "confianca": "media",
+        "regras": [
+          "TC-F02"
+        ]
+      }
+    },
+    {
+      "id": "subdominio-fora-do-escopo",
+      "descricao": "horizonte.example está registrado só como domínio, sem subdomínios.",
+      "entrada": {
+        "texto": "Acesse https://app.horizonte.example/tarifas"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [
+          "TC-I07"
+        ],
+        "ausentes": [
+          "TC-F02",
+          "TC-A06",
+          "TC-A05"
+        ]
+      }
+    },
+    {
+      "id": "link-http",
+      "entrada": {
+        "texto": "Tabela de tarifas: http://horizonte.example/tarifas"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "confianca": "media",
+        "regras": [
+          "TC-F02",
+          "TC-B04"
+        ]
+      }
+    },
+    {
+      "id": "dominio-parecido",
+      "entrada": {
+        "texto": "Acesse aurora.exampel/login para resgatar seu saldo."
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "media",
+        "regras": [
+          "TC-A05"
+        ],
+        "suprimidas": [
+          "TC-I07"
+        ]
+      }
+    },
+    {
+      "id": "marca-em-outro-dominio",
+      "entrada": {
+        "texto": "Promoção de fim de ano em aurora-premios.example"
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "media",
+        "regras": [
+          "TC-A06"
+        ]
+      }
+    },
+    {
+      "id": "link-arroba",
+      "entrada": {
+        "texto": "Entre em https://aurora.example@golpe.example/login"
+      },
+      "esperado": {
+        "risco": "alto",
+        "regras": [
+          "TC-A14",
+          "TC-I07"
+        ],
+        "ausentes": [
+          "TC-F02"
+        ]
+      }
+    },
+    {
+      "id": "link-ip",
+      "entrada": {
+        "texto": "Baixe o comprovante em http://192.168.10.5/aurora"
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-B02",
+          "TC-B04"
+        ]
+      }
+    },
+    {
+      "id": "link-punycode",
+      "entrada": {
+        "texto": "Confira em https://xn--aurra-4ve.example/premio"
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-B03"
+        ]
+      }
+    },
+    {
+      "id": "encurtador",
+      "descricao": "Encurtador sozinho não indica golpe.",
+      "entrada": {
+        "texto": "Fotos da festa: bit.ly/3xYzAb"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [
+          "TC-B01",
+          "TC-I07"
+        ]
+      }
+    },
+    {
+      "id": "dominio-desconhecido",
+      "entrada": {
+        "texto": "O cardápio novo está em restaurante-bom.example"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "confianca": "baixa",
+        "regras": [
+          "TC-I07"
+        ]
+      }
+    },
+    {
+      "id": "link-de-outra-empresa",
+      "entrada": {
+        "texto": "Aurora Investimentos informa: acesse horizonte.example/aurora para resgatar."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "baixa",
+        "regras": [
+          "TC-A16",
+          "TC-F02"
+        ],
+        "contraditorio": true
+      }
+    },
+    {
+      "id": "credencial-com-link",
+      "entrada": {
+        "texto": "Para concluir a validação, informe sua senha em seguranca-conta.example"
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "media",
+        "regras": [
+          "TC-A07",
+          "TC-I07"
+        ],
+        "suprimidas": [
+          "TC-B06"
+        ]
+      }
+    },
+    {
+      "id": "credencial-urgente-sem-link",
+      "entrada": {
+        "texto": "URGENTE: me passa o código que chegou no seu celular agora."
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "media",
+        "regras": [
+          "TC-A15"
+        ],
+        "suprimidas": [
+          "TC-B06",
+          "TC-B05"
+        ]
+      }
+    },
+    {
+      "id": "nunca-informe-senha",
+      "descricao": "Frase negativa não é pedido de credencial.",
+      "entrada": {
+        "texto": "Lembrete: nunca informe sua senha a ninguém."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "ausentes": [
+          "TC-B06",
+          "TC-A15"
+        ]
+      }
+    },
+    {
+      "id": "falso-representante",
+      "entrada": {
+        "texto": "Sou gerente do Banco Horizonte, faça um pix de R$ 300 para regularizar sua conta."
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "baixa",
+        "regras": [
+          "TC-A08"
+        ],
+        "suprimidas": [
+          "TC-I04"
+        ]
+      }
+    },
+    {
+      "id": "pessoa-chamada-aurora",
+      "descricao": "Nome próprio comum não é menção à empresa.",
+      "entrada": {
+        "texto": "Aurora, me manda o pix do almoço?"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "ausentes": [
+          "TC-A08",
+          "TC-I04"
+        ]
+      }
+    },
+    {
+      "id": "marca-sem-vinculo-neutra",
+      "entrada": {
+        "texto": "Vi uma notícia sobre o Banco Horizonte hoje."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "confianca": "baixa",
+        "regras": [
+          "TC-I04"
+        ]
+      }
+    },
+    {
+      "id": "retorno-garantido-pix",
+      "entrada": {
+        "texto": "Aurora Invest: rendimento garantido de 5% ao mês, sem risco. Faça um pix para entrar."
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "media",
+        "regras": [
+          "TC-A10",
+          "TC-A08"
+        ],
+        "suprimidas": [
+          "TC-A09"
+        ]
+      }
+    },
+    {
+      "id": "taxa-liberacao",
+      "entrada": {
+        "texto": "Seu prêmio está disponível. Pague a taxa de liberação de R$ 49,90 para receber."
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "baixa",
+        "regras": [
+          "TC-A11"
+        ]
+      }
+    },
+    {
+      "id": "recadastro-link-externo",
+      "entrada": {
+        "texto": "Atualize seus dados em cadastro-rapido.example para continuar usando a conta."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "baixa",
+        "regras": [
+          "TC-A17"
+        ]
+      }
+    },
+    {
+      "id": "cobranca-link-externo",
+      "entrada": {
+        "texto": "Sua fatura está em atraso. Pague pelo link boleto-facil.example"
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "baixa",
+        "regras": [
+          "TC-A18"
+        ]
+      }
+    },
+    {
+      "id": "carteira-parecida",
+      "entrada": {
+        "texto": "Nova carteira para aportes: {END:carteiraParecida}"
+      },
+      "esperado": {
+        "risco": "alto",
+        "confianca": "media",
+        "regras": [
+          "TC-A12"
+        ],
+        "suprimidas": [
+          "TC-I08"
+        ]
+      }
+    },
+    {
+      "id": "carteira-oficial",
+      "entrada": {
+        "texto": "Carteira de aportes: {END:carteiraOficial}"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "confianca": "media",
+        "regras": [
+          "TC-F03"
+        ]
+      }
+    },
+    {
+      "id": "carteira-desconhecida",
+      "entrada": {
+        "texto": "Meu endereço é 0x1111111111111111111111111111111111111111"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [
+          "TC-I08"
+        ]
+      }
+    },
+    {
+      "id": "truncada-sem-vinculo",
+      "entrada": {
+        "texto": "Aurora Investimentos: sua aplicação",
+        "truncada": true
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "confianca": "baixa",
+        "cobertura": "parcial",
+        "regras": [
+          "TC-I01",
+          "TC-I04"
+        ]
+      }
+    },
+    {
+      "id": "truncada-com-codigo",
+      "descricao": "Código válido em texto cortado: não comparar, não acusar texto diferente.",
+      "entrada": {
+        "texto": "Aurora Investimentos: URGENTE. O atendimento por telefone ficará indisponível hoje… Comunicado AUR-004.",
+        "truncada": true
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "cobertura": "parcial",
+        "regras": [
+          "TC-I09",
+          "TC-I01"
+        ],
+        "ausentes": [
+          "TC-A02",
+          "TC-F01",
+          "TC-I04"
+        ]
+      }
+    },
+    {
+      "id": "oculta",
+      "entrada": {
+        "texto": "",
+        "oculta": true
+      },
+      "esperado": {
+        "risco": "nao_analisado",
+        "confianca": "baixa",
+        "cobertura": "nenhuma",
+        "regras": [
+          "TC-I02"
+        ]
+      }
+    },
+    {
+      "id": "sem-texto",
+      "entrada": {
+        "texto": "   "
+      },
+      "esperado": {
+        "risco": "nao_analisado",
+        "cobertura": "nenhuma",
+        "regras": [
+          "TC-I03"
+        ]
+      }
+    },
+    {
+      "id": "revogacao-vencida",
+      "descricao": "Lista de revogação vencida: favorável continua, com confiança menor.",
+      "agora": "2027-04-01T12:00:00Z",
+      "entrada": {
+        "texto": "{TEXTO:AUR-001}"
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "confianca": "media",
+        "regras": [
+          "TC-F01",
+          "TC-I05"
+        ]
+      }
+    },
+    {
+      "id": "fonte-indisponivel",
+      "semRegistro": true,
+      "entrada": {
+        "texto": "Informe a senha do aplicativo."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "confianca": "baixa",
+        "cobertura": "parcial",
+        "regras": [
+          "TC-B06",
+          "TC-I10"
+        ]
+      }
+    },
+    {
+      "id": "conversa-neutra",
+      "entrada": {
+        "texto": "Oi, tudo bem? Vamos almoçar amanhã? Mando a foto.jpg depois, ou escreve pra joao.silva@email.example"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "confianca": "baixa",
+        "ausentes": [
+          "TC-I07",
+          "TC-B05",
+          "TC-B06"
+        ]
+      }
+    },
+    {
+      "id": "negociacao-link",
+      "entrada": {
+        "texto": "Quero vender meu carro. Acesse https://oferta-carro.example para negociar."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-C01"
+        ],
+        "ausentes": []
+      }
+    },
+    {
+      "id": "negociacao-neutra",
+      "entrada": {
+        "texto": "Quero vender meu carro. Podemos marcar uma visita amanhã?"
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C01",
+          "TC-C02",
+          "TC-C03"
+        ]
+      }
+    },
+    {
+      "id": "negociacao-negada",
+      "entrada": {
+        "texto": "Quero vender meu carro, mas não acesse https://oferta-carro.example."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C01"
+        ]
+      }
+    },
+    {
+      "id": "negociacao-sem-registro",
+      "entrada": {
+        "texto": "Quero vender meu carro. Acesse https://oferta-carro.example para negociar."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-C01"
+        ],
+        "ausentes": []
+      },
+      "semRegistro": true
+    },
+    {
+      "id": "negociacao-oficial",
+      "entrada": {
+        "texto": "Quero vender meu carro. Acesse https://aurora.example para negociar."
+      },
+      "esperado": {
+        "risco": "baixo_nos_itens",
+        "regras": [],
+        "ausentes": [
+          "TC-C01"
+        ]
+      }
+    },
+    {
+      "id": "link-sem-convite",
+      "entrada": {
+        "texto": "Meu carro está anunciado em https://oferta-carro.example."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C01"
+        ]
+      }
+    },
+    {
+      "id": "link-desconhecido",
+      "entrada": {
+        "texto": "Veja https://dominio-desconhecido.example."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C01"
+        ]
+      }
+    },
+    {
+      "id": "dominio-nao-contexto",
+      "entrada": {
+        "texto": "Acesse https://vender-carro.example."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C01"
+        ]
+      }
+    },
+    {
+      "id": "taxa-carro",
+      "entrada": {
+        "texto": "Pague uma taxa antecipada para reservar o carro."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-C02"
+        ],
+        "ausentes": []
+      }
+    },
+    {
+      "id": "taxa-carro-negada",
+      "entrada": {
+        "texto": "Não pague uma taxa antecipada para reservar o carro."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C02"
+        ]
+      }
+    },
+    {
+      "id": "codigo-negociacao",
+      "entrada": {
+        "texto": "Envie seu código de verificação para concluir o anúncio do carro."
+      },
+      "esperado": {
+        "risco": "alto",
+        "regras": [
+          "TC-C03"
+        ],
+        "ausentes": []
+      }
+    },
+    {
+      "id": "codigo-negociacao-negado",
+      "entrada": {
+        "texto": "Não envie seu código de verificação para concluir o anúncio do carro."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C03",
+          "TC-B06"
+        ]
+      }
+    },
+    {
+      "id": "taxa-entrega",
+      "entrada": {
+        "texto": "Pague a taxa para liberar sua encomenda."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-C04"
+        ],
+        "ausentes": []
+      }
+    },
+    {
+      "id": "taxa-entrega-negada",
+      "entrada": {
+        "texto": "Não pague a taxa para liberar sua encomenda."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C04",
+          "TC-A11"
+        ]
+      }
+    },
+    {
+      "id": "contexto-distante",
+      "entrada": {
+        "texto": "Quero vender meu carro. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. A conversa terminou. Acesse https://livros.example."
+      },
+      "esperado": {
+        "risco": "inconclusivo",
+        "regras": [],
+        "ausentes": [
+          "TC-C01"
+        ]
+      }
+    },
+    {
+      "id": "convite-repetido",
+      "entrada": {
+        "texto": "https://anuncio.example é um endereço. Quero vender meu carro. Acesse https://anuncio.example."
+      },
+      "esperado": {
+        "risco": "atencao",
+        "regras": [
+          "TC-C01"
+        ],
+        "ausentes": []
+      }
+    }
+  ]
+}
